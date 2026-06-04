@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gold: #c4973c;
+  --gold-light: #d4b06a;
+  --gold-dim: #9a7a3e;
+  --gold-pale: #f5edd8;
+  --charcoal: #1a1a1a;
+  --charcoal-md: #333333;
+  --off-white: #fafaf7;
+  --warm-gray: #888880;
+  --border: #e8e4da;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html { scroll-behavior: smooth; }
+body { background: #ffffff; color: #1a1a1a; }
+
+.font-display { font-family: var(--font-playfair), Georgia, serif; }
+.text-gold { color: #c4973c; }
+.text-gold-gradient {
+  background: linear-gradient(135deg, #d4b06a 0%, #c4973c 50%, #9a7a3e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.divider-gold {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, transparent, #c4973c, transparent);
+}
+.btn-gold {
+  background: linear-gradient(135deg, #d4b06a, #c4973c);
+  color: #fff;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(196,151,60,0.3);
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, #c4973c, #9a7a3e);
+  box-shadow: 0 6px 20px rgba(196,151,60,0.4);
+  transform: translateY(-1px);
+}
+.btn-outline-gold {
+  border: 2px solid #c4973c;
+  color: #c4973c;
+  transition: all 0.3s ease;
+}
+.btn-outline-gold:hover { background: #c4973c; color: #fff; transform: translateY(-1px); }
+.service-card { transition: all 0.3s ease; border: 1px solid #e8e4da; }
+.service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); border-color: #d4b06a; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pulse-gold {
+  0%,100% { box-shadow: 0 0 0 0 rgba(196,151,60,0.4); }
+  50%      { box-shadow: 0 0 0 12px rgba(196,151,60,0); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+.animate-fade-up   { animation: fadeUp 0.7s ease both; }
+.animate-fade-up-2 { animation: fadeUp 0.7s 0.15s ease both; }
+.animate-fade-up-3 { animation: fadeUp 0.7s 0.3s ease both; }
+.animate-pulse-gold { animation: pulse-gold 2s infinite; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #d4b06a; border-radius: 3px; }
